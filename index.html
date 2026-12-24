@@ -1001,7 +1001,7 @@ function Nj(e,n,l,r,i){if(e.save(),n.tapShake>0.02)e.translate((Math.random()-0.
 let sel=null,full=(()=>{const v=+(localStorage.getItem('ham_full')??60);return Number.isFinite(v)?Math.max(0,Math.min(100,v)):60})(),busy=false,mode='snack';
 const hint=document.getElementById('feedHint'),bubble=document.getElementById('bubble');
 const wait=ms=>new Promise(r=>setTimeout(r,ms/(window.__hamSpeed||1)));
-function setFull(v){full=Math.max(0,Math.min(100,v));localStorage.setItem('ham_full',full);document.getElementById('fullFill').style.width=full+'%';document.getElementById('fullNum').textContent=Math.round(full)}window.__hamFull={get:()=>full,add:v=>setFull(full+v),set:setFull};setFull(full);
+function setFull(v){full=Math.max(0,Math.min(100,v));localStorage.setItem('ham_full',full);const _fw=document.getElementById('fullWrap');if(_fw&&_fw.offsetParent!==null){document.getElementById('fullFill').style.width=full+'%';document.getElementById('fullNum').textContent=Math.round(full)}}window.__hamFull={get:()=>full,add:v=>setFull(full+v),set:setFull};setFull(full);
 setInterval(()=>setFull(full-(window.__hamSpeed||1)),20000);
 document.getElementById('modeBtn').onclick=e=>{e.stopPropagation();mode=mode==='snack'?'toy':'snack';
  e.target.textContent=mode==='snack'?'零食 ▸':'玩具 ▸';
@@ -1030,7 +1030,7 @@ function renderLove(){const info=loveInfo();
  document.getElementById('loveFill').style.width=info.pct+'%';
  document.getElementById('loveHearts').innerHTML=[0,1,2,3,4].map(i=>'<span class="'+(i<=info.lv?'':'off')+'">♥</span>').join('')}
 function gainLove(n,x,y){const before=loveInfo().lv;love+=n;localStorage.setItem('ham_love',love);renderLove();
- const badge=document.getElementById('loveBadge');badge.classList.remove('pulse');void badge.offsetWidth;badge.classList.add('pulse');
+ const badge=document.getElementById('loveBadge');if(badge&&badge.offsetParent!==null){badge.classList.remove('pulse');void badge.offsetWidth;badge.classList.add('pulse')}
  if(x!==undefined){const g=document.createElement('div');g.className='loveGain';g.textContent='♥ +'+n;
   g.style.left=x+'px';g.style.top=y+'px';g.style.setProperty('--dx','0px');g.style.setProperty('--r','0deg');
   document.body.appendChild(g);setTimeout(()=>g.remove(),1350)}
@@ -1203,7 +1203,7 @@ document.addEventListener('click',async e=>{
 @media(max-width:560px){.stat .track{width:46px;height:12px}.stat svg{width:26px;height:26px}.stat{gap:5px;padding:2px 2px}#statBar{gap:5px;padding:8px 10px;max-width:96vw}}
 </style>
 <div id="statBar" role="group" aria-label="狀態">
- <div class="stat low" id="stLove" title="親密度" aria-label="親密度"><svg viewBox="0 0 24 24"><path fill="#ff4d6d" d="M12 21s-7.5-4.9-10-9.3C.4 8.6 2.3 5 5.7 5c2 0 3.4 1.1 4.3 2.4h4C15 6.1 16.4 5 18.3 5c3.4 0 5.3 3.6 3.7 6.7C19.5 16.1 12 21 12 21z" transform="scale(.92) translate(1,0)"></path></svg><div class="track"><div class="fill" style="width: 0%;"></div></div></div>
+ <div class="stat low" id="stLove" title="親密度・陌生" aria-label="親密度"><svg viewBox="0 0 24 24"><path fill="#b8a89a" d="M12 21s-7.5-4.9-10-9.3C.4 8.6 2.3 5 5.7 5c2 0 3.4 1.1 4.3 2.4h4C15 6.1 16.4 5 18.3 5c3.4 0 5.3 3.6 3.7 6.7C19.5 16.1 12 21 12 21z" transform="scale(.92) translate(1,0)"></path></svg><div class="track"><div class="fill" style="width: 0%; background: linear-gradient(90deg, rgb(216, 203, 189), rgb(184, 168, 154));"></div></div></div>
  <div class="stat" id="stEnergy" title="體力" aria-label="體力"><svg viewBox="0 0 24 24"><path fill="#ffb703" stroke="#e07b00" stroke-width="1.2" d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"></path></svg><div class="track"><div class="fill" style="width: 85%;"></div></div></div>
  <div class="stat" id="stFull" title="飽肚度" aria-label="飽肚度"><svg viewBox="0 0 24 24"><defs><linearGradient id="seedG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6b4a2f"></stop><stop offset=".55" stop-color="#3e2a1c"></stop><stop offset="1" stop-color="#241610"></stop></linearGradient><clipPath id="seedC"><path d="M12 1.8c2.6 3.4 6.2 7.6 6.2 12a6.2 6.2 0 1 1-12.4 0c0-4.4 3.6-8.6 6.2-12z"></path></clipPath></defs><g transform="rotate(18 12 12)"><path d="M12 1.8c2.6 3.4 6.2 7.6 6.2 12a6.2 6.2 0 1 1-12.4 0c0-4.4 3.6-8.6 6.2-12z" fill="url(#seedG)" stroke="#1d110a" stroke-width="1"></path><g clip-path="url(#seedC)" fill="none" stroke="#e8dcc3" stroke-width="1.5" stroke-linecap="round" opacity=".9"><path d="M12 3.5c.8 4.5.8 11 0 16.5"></path><path d="M8.6 6.5c-.7 4.5-.5 9.5.8 13.5"></path><path d="M15.4 6.5c.7 4.5.5 9.5-.8 13.5"></path></g><ellipse cx="9" cy="10" rx="1.4" ry="3" fill="#fff" opacity=".28" transform="rotate(-14 9 10)"></ellipse></g></svg><div class="track"><div class="fill" style="width: 60%;"></div></div></div>
  <button class="stat" id="stWater" title="水份（撳一下俾水飲）" aria-label="水份，撳一下俾水飲"><svg viewBox="0 0 24 24"><path fill="#38b6e3" stroke="#0096c7" stroke-width="1.1" d="M12 2.7s6.5 7 6.5 11.3a6.5 6.5 0 1 1-13 0C5.5 9.7 12 2.7 12 2.7z"></path><ellipse cx="9.4" cy="14.5" rx="1.6" ry="2.4" fill="#caf0f8" transform="rotate(-18 9.4 14.5)"></ellipse></svg><div class="track"><div class="fill" style="width: 80%;"></div></div></button>
@@ -1218,7 +1218,8 @@ document.addEventListener('click',async e=>{
  water=clamp(water-mins*0.25);           // 離線慢慢口渴
  energy=clamp(energy+mins*0.5);          // 離線休息回體力
  function save(){localStorage.setItem('ham_energy',energy);localStorage.setItem('ham_water',water);localStorage.setItem('ham_stat_ts',Date.now())}
- function set(id,v){const el=$(id);el.querySelector('.fill').style.width=clamp(v)+'%';el.classList.toggle('low',v<=20)}
+ const _cache={};
+ function set(id,v){v=clamp(v);if(_cache[id]===v)return;_cache[id]=v;const el=$(id);el.querySelector('.fill').style.width=v+'%';el.classList.toggle('low',v<=20)}
  function bump(id){const el=$(id);el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump')}
  let prevFull=null,prevLove=null;
  function render(){
@@ -1459,6 +1460,255 @@ div:has(>button[title="白天"]){display:none!important}
    toggle.parentElement.after(row);
  }
  setInterval(ensure,600);ensure();
+})();
+</script>
+
+<style>
+#lofiToggle{position:fixed;right:12px;top:calc(env(safe-area-inset-top) + 66px);z-index:10004;width:36px;height:36px;border-radius:999px;border:1px solid #e3d3ae;background:rgba(255,250,240,.92);box-shadow:0 4px 16px rgba(90,60,20,.18);font-size:16px;cursor:pointer;backdrop-filter:blur(6px);transition:transform .15s;padding:0}
+#lofiToggle:active{transform:scale(.9)}
+#lofiToggle.playing{background:#3b2f2f;color:#ffe9b8}
+#lofiToggle.playing::after{content:'';position:absolute;inset:-4px;border-radius:999px;border:2px solid rgba(255,200,110,.55);animation:lofiPulse 2.2s ease-out infinite}
+@keyframes lofiPulse{0%{transform:scale(.92);opacity:.9}100%{transform:scale(1.18);opacity:0}}
+#stLove svg path{transition:fill .6s ease}
+#stLove .fill{transition:width .6s ease,background .6s ease}
+#stLove.lv-pop svg{animation:loveLvPop .55s ease}
+#stLove.lv-max svg{filter:drop-shadow(0 0 5px rgba(255,183,3,.95))}
+@keyframes loveLvPop{0%{transform:scale(1)}40%{transform:scale(1.45) rotate(-8deg)}70%{transform:scale(.92)}100%{transform:scale(1)}}
+</style>
+<script>
+(function(){
+ // ===== 高品質 Lofi 音訊引擎（音樂 + 互動音效共用）=====
+ let ctx=null,bus=null,verb=null,delaySend=null,master=null;
+ let playing=false,timer=null,step=0,nextTime=0,vinyl=null;
+ const BPM=72,SPB=60/BPM/2;
+ const CHORDS=[[174.61,220,261.63,329.63],[164.81,196,246.94,293.66],
+               [146.83,174.61,220,261.63],[130.81,164.81,196,246.94]];
+ const BASS=[87.31,82.41,73.42,65.41];
+ const SCALE=[349.23,392,440,523.25,587.33,698.46];
+ function impulse(dur,decay){
+   const rate=ctx.sampleRate,len=rate*dur,buf=ctx.createBuffer(2,len,rate);
+   for(let ch=0;ch<2;ch++){const d=buf.getChannelData(ch);
+     for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,decay);}
+   return buf;
+ }
+ function ensure(){
+   if(ctx){if(ctx.state==='suspended')ctx.resume();return ctx;}
+   ctx=new(window.AudioContext||window.webkitAudioContext)({latencyHint:'interactive'});
+   master=ctx.createGain();master.gain.value=.9;
+   const comp=ctx.createDynamicsCompressor();
+   comp.threshold.value=-16;comp.knee.value=18;comp.ratio.value=3;
+   comp.attack.value=.004;comp.release.value=.24;
+   master.connect(comp);comp.connect(ctx.destination);
+   bus=ctx.createGain();bus.connect(master);
+   verb=ctx.createConvolver();verb.buffer=impulse(2.4,2.6);
+   const verbLP=ctx.createBiquadFilter();verbLP.type='lowpass';verbLP.frequency.value=3200;
+   const verbGain=ctx.createGain();verbGain.gain.value=.5;
+   verb.connect(verbLP);verbLP.connect(verbGain);verbGain.connect(master);
+   const delay=ctx.createDelay(1);delay.delayTime.value=SPB*3;
+   const fb=ctx.createGain();fb.gain.value=.34;
+   const dLP=ctx.createBiquadFilter();dLP.type='lowpass';dLP.frequency.value=2200;
+   delay.connect(dLP);dLP.connect(fb);fb.connect(delay);
+   const dGain=ctx.createGain();dGain.gain.value=.32;
+   delay.connect(dGain);dGain.connect(master);
+   delaySend=ctx.createGain();delaySend.connect(delay);
+   return ctx;
+ }
+ function out(pan,verbAmt,delayAmt){
+   const g=ctx.createGain();let head=g;
+   if(ctx.createStereoPanner){const p=ctx.createStereoPanner();p.pan.value=pan||0;g.connect(p);head=p;}
+   head.connect(bus);
+   if(verbAmt){const s=ctx.createGain();s.gain.value=verbAmt;head.connect(s);s.connect(verb);}
+   if(delayAmt){const s=ctx.createGain();s.gain.value=delayAmt;head.connect(s);s.connect(delaySend);}
+   return g;
+ }
+ function rhodes(freq,t,dur,vol,pan){
+   const dest=out(pan,.5,.18);
+   [[1,1,'sine'],[2,.32,'sine'],[3.98,.10,'triangle'],[1.003,.5,'triangle']].forEach(([mult,amp,type],i)=>{
+     const o=ctx.createOscillator(),g=ctx.createGain();
+     o.type=type;o.frequency.value=freq*mult;o.detune.value=(Math.random()-.5)*5;
+     const peak=vol*amp,d=dur*(i===0?1:.45);
+     g.gain.setValueAtTime(0,t);
+     g.gain.linearRampToValueAtTime(peak,t+.008);
+     g.gain.exponentialRampToValueAtTime(peak*.35,t+.18);
+     g.gain.exponentialRampToValueAtTime(.0001,t+d);
+     o.connect(g);g.connect(dest);o.start(t);o.stop(t+d+.05);
+   });
+ }
+ function bassNote(freq,t,dur,vol){
+   const dest=out(0,.12,0);
+   [[1,1,'sine'],[2,.22,'triangle']].forEach(([m,a,type])=>{
+     const o=ctx.createOscillator(),g=ctx.createGain(),f=ctx.createBiquadFilter();
+     o.type=type;o.frequency.value=freq*m;f.type='lowpass';f.frequency.value=520;
+     g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol*a,t+.015);
+     g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+     o.connect(f);f.connect(g);g.connect(dest);o.start(t);o.stop(t+dur+.05);
+   });
+ }
+ let noiseBuf=null;
+ function noise(){
+   if(noiseBuf)return noiseBuf;
+   const len=ctx.sampleRate*2;noiseBuf=ctx.createBuffer(1,len,ctx.sampleRate);
+   const d=noiseBuf.getChannelData(0);let last=0;
+   for(let i=0;i<len;i++){const w=Math.random()*2-1;last=(last+.02*w)/1.02;d[i]=w*.55+last*1.6;}
+   return noiseBuf;
+ }
+ function noiseHit(t,dur,vol,freq,type,pan,verbAmt){
+   const src=ctx.createBufferSource();src.buffer=noise();
+   src.playbackRate.value=.92+Math.random()*.16;
+   const f=ctx.createBiquadFilter();f.type=type;f.frequency.value=freq;f.Q.value=.8;
+   const g=ctx.createGain();
+   g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+   src.connect(f);f.connect(g);g.connect(out(pan,verbAmt||0,0));
+   src.start(t,Math.random());src.stop(t+dur+.05);
+ }
+ function kick(t,vol){
+   const dest=out(0,.06,0),o=ctx.createOscillator(),g=ctx.createGain();
+   o.type='sine';o.frequency.setValueAtTime(132,t);
+   o.frequency.exponentialRampToValueAtTime(43,t+.11);
+   g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+.26);
+   o.connect(g);g.connect(dest);o.start(t);o.stop(t+.3);
+   noiseHit(t,.018,vol*.16,3200,'bandpass',0,0);
+ }
+ function snare(t,vol){
+   noiseHit(t,.17,vol,1900,'bandpass',-.06,.35);
+   const dest=out(-.06,.2,0),o=ctx.createOscillator(),g=ctx.createGain();
+   o.type='triangle';o.frequency.setValueAtTime(196,t);
+   o.frequency.exponentialRampToValueAtTime(150,t+.07);
+   g.gain.setValueAtTime(vol*.55,t);g.gain.exponentialRampToValueAtTime(.0001,t+.09);
+   o.connect(g);g.connect(dest);o.start(t);o.stop(t+.1);
+ }
+ function scheduleStep(s,t){
+   const bar=Math.floor(s/8)%4,beat=s%8;
+   const human=()=>(Math.random()-.5)*.006;
+   if(beat===0)CHORDS[bar].forEach((fr,i)=>rhodes(fr,t+i*.032+human(),SPB*8,.052,-.35+i*.23));
+   if(beat===4&&Math.random()<.7)
+     CHORDS[bar].forEach((fr,i)=>rhodes(fr,t+i*.026+human(),SPB*4,.026,-.3+i*.2));
+   if(beat===0||beat===5)bassNote(BASS[bar],t+human(),SPB*2.8,.17);
+   if(beat===7&&Math.random()<.5)bassNote(BASS[bar]*1.5,t+human(),SPB*1.2,.07);
+   if((beat===2||beat===6)&&Math.random()<.55){
+     const notes=CHORDS[bar];
+     rhodes(notes[Math.floor(Math.random()*notes.length)]*2,t+human(),SPB*2.4,.038,.25);
+   }
+   if(beat===0||beat===3)kick(t,.5);
+   if(beat===2||beat===6)snare(t+human(),.20);
+   noiseHit(t+(beat%2?SPB*.17:0)+human(),beat===7?.22:.045,beat%2?.030:.048,8200,'highpass',.18,.12);
+   if(beat%2===1)noiseHit(t+SPB*.5,.05,.012,5600,'bandpass',-.25,.1);
+ }
+ function scheduler(){
+   while(nextTime<ctx.currentTime+.35){scheduleStep(step,nextTime);step++;nextTime+=SPB;}
+ }
+ function start(){
+   ensure();step=0;nextTime=ctx.currentTime+.12;
+   vinyl=ctx.createBufferSource();vinyl.buffer=noise();vinyl.loop=true;
+   const f=ctx.createBiquadFilter();f.type='lowpass';f.frequency.value=4200;
+   const g=ctx.createGain();g.gain.value=.010;
+   vinyl.connect(f);f.connect(g);g.connect(bus);vinyl.start();
+   scheduler();timer=setInterval(scheduler,110);playing=true;
+ }
+ function stop(){
+   clearInterval(timer);
+   const v=vinyl;setTimeout(()=>{try{v&&v.stop()}catch(e){}},800);
+   playing=false;
+ }
+ const b=document.createElement('button');
+ b.type='button';b.id='lofiToggle';b.textContent='🎧';
+ b.title='Lofi 音樂';b.setAttribute('aria-label','開關 Lofi 音樂');b.setAttribute('aria-pressed','false');
+ b.onclick=e=>{e.stopPropagation();
+   if(playing){stop();b.classList.remove('playing');b.textContent='🎧';b.setAttribute('aria-pressed','false');}
+   else{start();b.classList.add('playing');b.textContent='🎵';b.setAttribute('aria-pressed','true');}};
+ document.body.appendChild(b);
+ // 🎧 同數值欄右邊對齊，貼喺佢下面，圖層最高唔會俾遮
+ function align(){
+   const bar=document.getElementById('statBar');if(!bar)return;
+   const r=bar.getBoundingClientRect();
+   b.style.right=Math.max(8,innerWidth-r.right)+'px';
+   b.style.top=(r.bottom+8)+'px';
+ }
+ addEventListener('resize',align);setInterval(align,600);align();
+ // ===== 互動音效（同一引擎）=====
+ function glassKnock(x){
+   ensure();const t=ctx.currentTime,pan=x*1.2-.6;
+   noiseHit(t,.06,.16,950,'bandpass',pan,.4);
+   rhodes(SCALE[Math.max(0,Math.min(5,Math.floor(x*6)))]*2,t+.01,.7,.045,pan);
+ }
+ let petStep=0,lx=null,ly=null,lt=0;
+ function stroke(x,y){
+   const n=performance.now();
+   if(lx!==null&&(Math.hypot(x-lx,y-ly)<46||n-lt<150))return;
+   lx=x;ly=y;lt=n;ensure();
+   const pan=(x/innerWidth)*1.2-.6;
+   noiseHit(ctx.currentTime,.18,.035,2400,'lowpass',pan,.3);
+   rhodes(SCALE[petStep++%6],ctx.currentTime,.8,.05,pan);
+ }
+ function feedPlop(){
+   ensure();const t=ctx.currentTime,o=ctx.createOscillator(),g=ctx.createGain();
+   o.type='sine';o.frequency.setValueAtTime(420,t);
+   o.frequency.exponentialRampToValueAtTime(140,t+.14);
+   g.gain.setValueAtTime(.11,t);g.gain.exponentialRampToValueAtTime(.0001,t+.18);
+   o.connect(g);g.connect(out(0,.35,0));o.start(t);o.stop(t+.2);
+   for(let i=0;i<4;i++)noiseHit(t+.55+i*.28+Math.random()*.06,.05,.055,1100+Math.random()*500,'bandpass',.1,.25);
+ }
+ document.addEventListener('pointerdown',e=>{
+   if(!e.target.closest)return;
+   const cage=e.target.closest('.cage-wrap');
+   if(cage){
+     if(document.querySelector('.itemBtn.sel')){feedPlop();return;}
+     const r=cage.getBoundingClientRect();glassKnock((e.clientX-r.left)/r.width);return;
+   }
+   if(e.target.closest('.pet-pad')){lx=null;stroke(e.clientX,e.clientY);}
+ },true);
+ document.addEventListener('pointermove',e=>{
+   if(e.buttons&&e.target.closest&&e.target.closest('.pet-pad'))stroke(e.clientX,e.clientY);
+ },true);
+ document.addEventListener('click',e=>{
+   if(!e.target.closest||e.target.closest('#lofiToggle'))return;
+   ensure();const t=ctx.currentTime;
+   if(e.target.closest('.itemBtn')){
+     rhodes(523.25,t,.35,.06,-.15);rhodes(783.99,t+.06,.5,.05,.15);return;
+   }
+   const tg=e.target.closest('#snackToggle,#careToggle');
+   if(tg){const open=tg.textContent.trim()==='✕';
+     noiseHit(t,.12,.045,open?1800:900,'lowpass',0,.3);
+     rhodes(open?587.33:440,t+.02,.45,.045,0);return;
+   }
+   const btn=e.target.closest('button');if(!btn)return;
+   const label=(btn.textContent||'')+(btn.title||'');
+   if(/水/.test(label)&&/加|補|換/.test(label)){
+     [0,.13,.26].forEach((d,i)=>rhodes(700+i*180,t+d,.3,.045,-.2+i*.2));
+     noiseHit(t,.3,.025,3000,'lowpass',0,.3);return;
+   }
+   if(/糧/.test(label)&&/加|補/.test(label)){
+     for(let i=0;i<7;i++)noiseHit(t+i*.07,.05,.05,1500+Math.random()*900,'bandpass',-.2+i*.06,.2);
+     return;
+   }
+   rhodes(659.25,t,.3,.035,0);
+ },true);
+ // ===== 親密度等級 → 心心顏色 =====
+ const COLORS=[
+   ['#b8a89a','#d8cbbd','#b8a89a','陌生'],
+   ['#ffa08a','#ffc4b2','#ffa08a','熟悉'],
+   ['#ff8fab','#ffb3c6','#ff8fab','親近'],
+   ['#ff5d8f','#ff8fab','#ff5d8f','好朋友'],
+   ['#ff3355','#ff7086','#ff3355','黐身'],
+   ['#ffb703','#ffd60a','#ff9500','心心相印'],
+ ];
+ let curLv=null;
+ function applyLove(){
+   if(!window.__hamLove)return;
+   const lv=window.__hamLove.lv();
+   if(lv===curLv)return;
+   const first=curLv===null;curLv=lv;
+   const el=document.getElementById('stLove');if(!el)return;
+   const c=COLORS[Math.max(0,Math.min(COLORS.length-1,lv))];
+   const path=el.querySelector('svg path');
+   if(path)path.setAttribute('fill',c[0]);
+   const fill=el.querySelector('.fill');
+   if(fill)fill.style.background='linear-gradient(90deg,'+c[1]+','+c[2]+')';
+   el.title='親密度・'+c[3];
+   el.classList.toggle('lv-max',lv===COLORS.length-1);
+   if(!first){el.classList.remove('lv-pop');void el.offsetWidth;el.classList.add('lv-pop');}
+ }
+ setInterval(applyLove,400);applyLove();
 })();
 </script>
 </body></html>
